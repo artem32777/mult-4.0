@@ -1,0 +1,15 @@
+<script setup lang="ts">
+import { ref } from 'vue'
+import { iconNames } from '~/modules/svg-icon'
+import Input from '../Input.vue'
+
+const value = ref('')
+</script>
+
+<template>
+	<Input
+		v-model="value"
+		:icon="iconNames['search-md']"
+		placeholder="Введите запрос"
+	/>
+</template>

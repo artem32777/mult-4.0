@@ -1,0 +1,19 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as SpacingStories from './Spacing.stories'
+
+<Meta title="Система дизайна/Адаптивные расстояния" />
+
+# Адаптивные расстояния
+- Переменные расстояний формируются в файле `app/config/styles/spacing.scss`.
+
+## Использование
+- Используйте CSS-переменные `var(--spacing-*)` для `padding`, `margin`, `gap` и других размеров.
+- Значение переменной автоматически меняется на брейкпоинтах, поэтому дополнительные медиазапросы не нужны.
+
+```scss
+.card {
+	gap: var(--spacing-blue);
+	padding: var(--spacing-pink);
+}
+```
+<Canvas of={SpacingStories.Spacing} />

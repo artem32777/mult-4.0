@@ -1,0 +1,16 @@
+import {Meta} from '@storybook/addon-docs/blocks'
+
+<Meta title="Локальная разработка/Установка" />
+
+# Установка
+
+Из корня проекта выполните `npm ci`, затем `npm run storybook`.
+
+## Структура проекта
+
+- `app/common/components/ui` — компоненты интерфейса и их истории.
+- `app/common/mixins` и `app/common/stores` — миксины и хранилища.
+- `app/config` — стили, тема и документация.
+- `app/modules` — анимации, формы и SVG-иконки.
+- `nuxt.config.ts` — подключение модулей, плагинов и общих SCSS-файлов.
+- `.storybook` и `vitest.config.ts` — настройки Storybook и тестов.

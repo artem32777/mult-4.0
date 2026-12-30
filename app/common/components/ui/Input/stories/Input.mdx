@@ -1,0 +1,36 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as InputStories from './Input.stories'
+import InputExampleFormSource from './InputExampleForm.vue?raw'
+
+<Meta of={InputStories} />
+
+# Input
+
+<Canvas of={InputStories.DocsExample} />
+
+<Controls of={InputStories.DocsExample} />
+
+## Пример использования
+
+```vue
+<script setup lang="ts">
+import { ref } from 'vue'
+import { iconNames } from '~/modules/svg-icon'
+import Input from '~/common/components/ui/Input/Input.vue'
+
+const value = ref('')
+</script>
+
+<template>
+	<Input
+		v-model="value"
+		:icon="iconNames['search-md']"
+		placeholder="Введите запрос"
+		aria-label="Поиск"
+	/>
+</template>
+```
+
+## Пример использования в форме
+
+<Source code={InputExampleFormSource} language="vue" />

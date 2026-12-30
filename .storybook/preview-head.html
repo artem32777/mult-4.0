@@ -1,0 +1,40 @@
+<style>
+    :root {
+        --story-background: var(--surface);
+        --story-text: var(--text);
+    }
+
+    html, .docs-story {
+        background-color: var(--story-background);
+        color: var(--story-text);
+    }
+
+    html.story-lock-background,
+    .docs-story:has(.story-lock-background) {
+        --story-background: #fff;
+        --story-text: #000;
+    }
+
+    /* Только типографика MDX/Docs, не трогаем превью компонентов (.docs-story). */
+    .sbdocs-content {
+        :is(p, li, td, th, span, code):not(.docs-story *) {
+            font-size: 16px !important;
+        }
+
+        h1 :is(span):not(.docs-story *) {
+            font-size: 30px !important;
+        }
+
+        h2 :is(span):not(.docs-story *) {
+            font-size: 25px !important;
+        }
+
+        .language-vue, .language-scss, .language-text {
+            font-size: 18px;
+        }
+    }
+</style>
+
+<script>
+
+</script>

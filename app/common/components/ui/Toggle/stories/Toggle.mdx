@@ -1,0 +1,16 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as ToggleStories from './Toggle.stories'
+import ToggleExampleSource from './ToggleExample.vue?raw'
+
+<Meta of={ToggleStories} />
+
+# Toggle
+- Основан на <font color="blue">[`Toggle из Reka UI`](https://reka-ui.com/docs/components/toggle)</font>;
+
+<Canvas of={ToggleStories.DocsExample} />
+
+<Controls of={ToggleStories.DocsExample} />
+
+## Пример использования
+
+<Source code={ToggleExampleSource} language="vue" />

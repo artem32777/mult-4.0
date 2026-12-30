@@ -1,0 +1,20 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as TextareaStories from './Textarea.stories'
+import TextareaDocsExampleSource from './TextareaDocsExample.vue?raw'
+import TextareaExampleFormSource from './TextareaExampleForm.vue?raw'
+
+<Meta of={TextareaStories} />
+
+# Textarea
+
+<Canvas of={TextareaStories.DocsExample} />
+
+<Controls of={TextareaStories.DocsExample} />
+
+## Пример использования
+
+<Source code={TextareaDocsExampleSource} language="vue" />
+
+## Пример использования в форме
+
+<Source code={TextareaExampleFormSource} language="vue" />

@@ -1,0 +1,7 @@
+@use "sass:math";
+
+$grid-columns: 36;
+
+@function grid($number: 1, $of: $grid-columns) {
+  @return math.percentage(math.div($number, $of));
+}

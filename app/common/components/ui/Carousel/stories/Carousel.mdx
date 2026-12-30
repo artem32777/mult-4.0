@@ -1,0 +1,26 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as CarouselStories from './Carousel.stories'
+import CarouselExampleSource from './CarouselExample.vue?raw'
+
+<Meta of={CarouselStories} />
+
+# Carousel
+- Основан на <font color="blue">[`Swiper`](https://swiperjs.com/get-started)</font>.
+- Данный компонент является обёрткой над либой свайпера
+- Используется как основа для создания разных каруселей.
+
+<Controls of={CarouselStories.Base} />
+
+## Базовый пример
+
+<Canvas of={CarouselStories.Base} />
+
+## Четыре слайда
+
+Через `swiperOptions.slidesPerView` можно показать несколько слайдов одновременно.
+
+<Canvas of={CarouselStories.FourSlides} />
+
+## Пример использования
+
+<Source code={CarouselExampleSource} language="vue" />

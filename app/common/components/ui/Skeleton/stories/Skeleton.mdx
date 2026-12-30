@@ -1,0 +1,27 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as SkeletonStories from './Skeleton.stories'
+import SkeletonExampleSource from './SkeletonExample.vue?raw'
+
+<Meta of={SkeletonStories} />
+
+# Skeleton
+<Canvas of={SkeletonStories.Base} />
+
+<Controls of={SkeletonStories.Base} />
+
+## Без анимации
+
+Используйте `animated="false"`, если shimmer-эффект не нужен. При включённой системной настройке `prefers-reduced-motion` анимация отключается автоматически.
+
+<Canvas of={SkeletonStories.WithoutAnimation} />
+
+## Композиция
+
+Несколько скелетонов можно объединять, чтобы повторить форму будущего контента.
+
+<Canvas of={SkeletonStories.Composition} />
+
+#
+## Пример использования
+
+<Source code={SkeletonExampleSource} language="vue" />

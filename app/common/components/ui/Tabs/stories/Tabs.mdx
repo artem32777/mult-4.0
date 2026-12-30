@@ -1,0 +1,21 @@
+import { Canvas, Controls, Meta, Source } from '@storybook/addon-docs/blocks'
+import * as TabsStories from './Tabs.stories'
+import TabsExampleSource from './TabsExample.vue?raw'
+
+<Meta of={TabsStories} />
+
+# Tabs
+- Основан на <font color="blue">[`Tabs из Reka UI`](https://reka-ui.com/docs/components/tabs)</font>.
+- Варианты: `button` (сегментированные) и `text` (подчёркивание). Размеры: `medium`, `big`.
+- У элемента `items` можно передать `iconLeft`, `iconRight` или `icon` (только иконка).
+
+## Слоты
+Имена слотов = `value` из `items`. Для `{ value: 'account', label: 'Account' }` контент передаётся в `#account`.
+
+<Canvas of={TabsStories.DocsExample} />
+
+<Controls of={TabsStories.DocsExample} />
+
+## Пример использования
+
+<Source code={TabsExampleSource} language="vue" />
