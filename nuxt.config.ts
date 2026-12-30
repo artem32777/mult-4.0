@@ -64,8 +64,6 @@ export default defineNuxtConfig({
 
 	css: [resolve('./app/config/styles/index.scss')],
 
-	plugins: [resolve('./app/modules/animation/plugins/gsap.client')],
-
 	svgIcons: {
 		iconsDir: resolve('./app/modules/svg-icon/icon-source'),
 		runtimeIconNamesPath: resolve('./app/modules/svg-icon/runtime/iconNames.ts'),

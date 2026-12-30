@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import Footer from '../layouts-parts/footer/Footer.vue'
-import Header from '../layouts-parts/header/Header.vue'
 import type { SerializableHead } from 'unhead/types'
 import { RequestNames } from '~/config/constants'
 import { computed } from 'vue'
@@ -25,9 +23,7 @@ useHead(() => data.value?.seo ?? {})
 
 <template>
 	<div class="layout">
-		<Header />
 		<slot />
-		<Footer />
 	</div>
 </template>
 
