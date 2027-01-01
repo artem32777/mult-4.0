@@ -2,7 +2,7 @@
 import type { PictureProps } from './Picture.types'
 import Img from '../Img/Img.vue'
 
-defineProps<PictureProps>()
+const { srcSet, ...imgProps } = defineProps<PictureProps>()
 </script>
 
 <template>
@@ -13,17 +13,21 @@ defineProps<PictureProps>()
 			:srcset="item.src"
 			:media="`(${item.type}-width: ${item.width}px)`"
 		>
-		<Img
-			v-bind="imageOptions"
-			:src="src || srcSet[0]!.src"
-			:alt="alt"
-		/>
+		<Img v-bind="imgProps" />
 	</picture>
 </template>
 
 <style scoped lang="scss">
 .picture {
-  width: 100%;
-  height: 100%;
+	display: block;
+	width: 100%;
+	object-fit: cover;
+
+	> img {
+		display: block;
+		object-fit: inherit;
+		border-radius: inherit;
+		max-height: inherit;
+	}
 }
 </style>

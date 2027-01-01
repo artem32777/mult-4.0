@@ -1,4 +1,6 @@
 import { defineEventHandler } from 'h3'
 import { headerMock } from '../../mocks/header'
 
-export default defineEventHandler(() => headerMock)
+import { siteData } from '../../modules/site'
+
+export default defineEventHandler(async () => process.env.DATABASE_URL ? (await siteData()).header : headerMock)

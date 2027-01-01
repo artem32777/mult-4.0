@@ -1,0 +1,62 @@
+[
+	{
+		"name": "Абсолют банк",
+		"logo": "/images/home/468.svg",
+		"minTerm": 5,
+		"maxTerm": 30,
+		"minDeposit": 15,
+		"maxDeposit": 70,
+		"rate": 7,
+		"program": ""
+	},
+	{
+		"name": "ВТБ55",
+		"logo": "/images/home/469.svg",
+		"minTerm": 1,
+		"maxTerm": 30,
+		"minDeposit": 15,
+		"maxDeposit": 50,
+		"rate": 6.7,
+		"program": "Семейная ипотека"
+	},
+	{
+		"name": "Газпромбанк",
+		"logo": "/images/home/470.svg",
+		"minTerm": 1,
+		"maxTerm": 30,
+		"minDeposit": 15,
+		"maxDeposit": 90,
+		"rate": 6.3,
+		"program": ""
+	},
+	{
+		"name": "Дом РФ",
+		"logo": "/images/home/471.svg",
+		"minTerm": 1,
+		"maxTerm": 30,
+		"minDeposit": 15,
+		"maxDeposit": 90,
+		"rate": 6.1,
+		"program": "Название программы"
+	},
+	{
+		"name": "ВТБ55",
+		"logo": "/images/home/469.svg",
+		"minTerm": 5,
+		"maxTerm": 50,
+		"minDeposit": 14,
+		"maxDeposit": 30,
+		"rate": 5,
+		"program": "Дальневосточная ипотека"
+	},
+	{
+		"name": "ВТБ55",
+		"logo": "/images/home/469.svg",
+		"minTerm": 1,
+		"maxTerm": 60,
+		"minDeposit": 10,
+		"maxDeposit": 70,
+		"rate": 4,
+		"program": "Айти"
+	}
+]

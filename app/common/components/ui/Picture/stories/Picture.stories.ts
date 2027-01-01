@@ -1,7 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/vue3-vite'
 import type { ComponentProps } from 'vue-component-type-helpers'
 import Picture from '../Picture.vue'
-import imgSource from '../../Img/Img.vue?raw'
 import pictureTypesSource from '../Picture.types.ts?raw'
 
 type PictureStoryArgs = ComponentProps<typeof Picture>
@@ -24,15 +23,6 @@ const meta = {
 				},
 			},
 		},
-		imageOptions: {
-			control: 'object',
-			table: {
-				type: {
-					summary: 'Omit<ImgProps, \'src\' | \'alt\'>',
-					detail: imgSource.trim(),
-				},
-			},
-		},
 	},
 	args: {
 		src: DEMO_IMAGE,
@@ -41,9 +31,7 @@ const meta = {
 			{ type: 'max', width: 767, src: DEMO_IMAGE_MOBILE },
 			{ type: 'min', width: 768, src: DEMO_IMAGE_DESKTOP },
 		],
-		imageOptions: {
-			loading: 'lazy',
-		},
+		loading: 'lazy',
 	} satisfies PictureStoryArgs,
 	render: (args: PictureStoryArgs) => ({
 		components: { Picture },

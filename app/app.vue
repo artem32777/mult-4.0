@@ -8,9 +8,7 @@ onNuxtReady(() => document.documentElement.classList.add('app-ready'))
 
 <template>
 	<ConfigProvider :use-id="() => useId()">
-		<NuxtLayout>
-			<NuxtPage />
-		</NuxtLayout>
+		<NuxtPage />
 		<Toast />
 	</ConfigProvider>
 </template>

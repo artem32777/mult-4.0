@@ -1,0 +1,13 @@
+import { Canvas, Controls, Meta } from '@storybook/addon-docs/blocks'
+import * as GalleryStories from './Gallery.stories'
+
+<Meta of={GalleryStories} />
+
+# Галерея
+
+На главной странице галерея показывает виды жилого комплекса. В разделе «Ход строительства» она открывается внутри фотоотчёта.
+
+Передайте непустой массив адресов фотографий в `images` и описание серии в `title`. Кнопки переключают фотографии по кругу.
+
+<Canvas of={GalleryStories.Default} />
+<Controls of={GalleryStories.Default} />

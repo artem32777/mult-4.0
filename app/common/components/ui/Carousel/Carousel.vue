@@ -1,8 +1,7 @@
-<script setup lang="ts" generic="T extends Record<string, any>">
+<script setup lang="ts" generic="T">
 import type { Swiper as SwiperInstance } from 'swiper'
 import { Autoplay, Navigation, Pagination } from 'swiper/modules'
 import { Swiper, SwiperSlide } from 'swiper/vue'
-import { shallowRef } from 'vue'
 import type { CarouselProps, SwiperVueOptions } from './Carousel.types.ts'
 import CarouselNav from './navigation/CarouselNav.vue'
 
@@ -14,19 +13,18 @@ defineSlots<{
 	/** Обязательный слот, содержащий вёрстку слайдов */
 	slides: (props: { slide: T, index: number }) => any
 	/** По умолчанию содержит дефолтную навигацию  */
-	inner: any
+	inner?: () => any
 }>()
 
 const defaultOptions: SwiperVueOptions = {
 	modules: [Autoplay, Navigation, Pagination],
-	// autoplay: { delay: 3000 },
 	speed: 900,
 	grabCursor: true,
 	allowTouchMove: true,
 	pagination: { clickable: true },
 	navigation: {
-		nextEl: '.carousel-nav-prev',
-		prevEl: '.carousel-nav-pext',
+		nextEl: '.carousel-nav-next',
+		prevEl: '.carousel-nav-prev',
 	},
 }
 
@@ -36,45 +34,32 @@ const emit = defineEmits<{
 	'swiper': [swiper: SwiperInstance]
 	'slide-change': [index: number]
 }>()
-
-const swiperInstance = shallowRef<SwiperInstance | null>(null)
-
-function handleSwiper(swiper: SwiperInstance) {
-	swiperInstance.value = swiper
-	emit('swiper', swiper)
-}
-
-function handleSlideChange(swiper: SwiperInstance) {
-	emit('slide-change', swiper.realIndex)
-}
 </script>
 
 <template>
 	<div class="carousel">
-		<ClientOnly>
-			<Swiper
-				v-bind="swiperMergedOptions"
-				class="carousel__swiper"
-				@swiper="handleSwiper"
-				@slide-change="handleSlideChange"
+		<Swiper
+			v-bind="swiperMergedOptions"
+			class="carousel__swiper"
+			@swiper="emit('swiper', $event)"
+			@slide-change="emit('slide-change', $event.realIndex)"
+		>
+			<SwiperSlide
+				v-for="(slide, index) in slides"
+				:key="index"
+				class="carousel__slide"
 			>
-				<SwiperSlide
-					v-for="(slide, index) in slides"
-					:key="index"
-					class="carousel__slide"
-				>
-					<!-- Содержимое слайда -->
-					<slot
-						name="slides"
-						v-bind="{ slide, index }"
-					/>
-				</SwiperSlide>
+				<!-- Содержимое слайда -->
+				<slot
+					name="slides"
+					v-bind="{ slide, index }"
+				/>
+			</SwiperSlide>
 
-				<slot name="inner">
-					<CarouselNav />
-				</slot>
-			</Swiper>
-		</ClientOnly>
+			<slot name="inner">
+				<CarouselNav v-if="swiperMergedOptions.navigation !== false" />
+			</slot>
+		</Swiper>
 	</div>
 </template>
 
@@ -98,9 +83,5 @@ function handleSlideChange(swiper: SwiperInstance) {
   top: 0;
   left: 0;
   overflow: hidden;
-}
-
-.carousel__slide {
-  //background-color: red;
 }
 </style>

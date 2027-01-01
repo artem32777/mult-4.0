@@ -1,0 +1,78 @@
+@mixin title {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	align-items: center;
+	gap: 16px;
+	font-weight: 700;
+	font-size: var(--home-title);
+	line-height: 1.1;
+	margin-bottom: clamp(28px, 3.8vw, 100px);
+}
+
+@mixin subtitle {
+	font-weight: 700; font-size: clamp(20px, 1.65vw, 48px); margin-block: 18px;
+}
+
+@mixin copy {
+	margin-block: 24px; white-space: pre-line;
+}
+
+@mixin scene {
+	aspect-ratio: 16 / 9; width: 100%; max-height: 80vh; object-fit: cover;
+}
+
+@mixin map {
+	width: 100%; height: clamp(280px, 35vw, 650px); object-fit: cover; margin-top: 40px;
+}
+
+@mixin tour {
+	display: grid;
+	align-content: space-between;
+	width: clamp(140px, 12vw, 300px);
+	min-height: clamp(120px, 10vw, 270px);
+	text-align: left;
+	font-weight: 700;
+	padding: 1.2em;
+	background: var(--blue);
+	color: white;
+	border-radius: 8px;
+	margin-right: auto;
+	&::after { content: '360° ↗'; }
+	&:hover { background: #344c76; }
+}
+
+@mixin summary {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+	list-style: none;
+	cursor: pointer;
+	padding: 1em 0;
+	font-size: 1.25em;
+	font-weight: 700;
+	&::before { content: '+'; background: #e1e6ef; color: var(--blue); width: 32px; height: 32px; flex-shrink: 0; border-radius: 50%; text-align: center; }
+}
+
+@mixin grid($sm) {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2vw;
+	@media (max-width: $sm) { grid-template-columns: 1fr; gap: 18px; }
+}
+
+@mixin controls {
+	display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 20px;
+}
+
+@mixin listing {
+	min-height: 75vh;
+	padding: clamp(32px, 5vw, 90px) var(--gutter) var(--section-gap);
+
+	h1 {
+		font-weight: 700;
+		font-size: var(--heading);
+		line-height: 1.1;
+		margin-bottom: 36px;
+	}
+}

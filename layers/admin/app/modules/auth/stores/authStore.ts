@@ -1,13 +1,7 @@
 import { computed, ref } from 'vue'
 import { defineStore } from 'pinia'
 import { FetchError } from 'ofetch'
-import { useNuxtApp } from '#imports'
-
-export interface AuthUser {
-	id: number | string
-	name: string
-	email: string
-}
+import type { AdminUser as AuthUser } from '#shared/admin'
 
 type AuthStatus = 'unknown' | 'authenticated' | 'guest'
 
@@ -36,13 +30,13 @@ export const useAuthStore = defineStore('auth', () => {
 			return user.value
 		}
 
-		userRequest = useNuxtApp().$api<AuthUser>('/auth/me')
+		userRequest = $fetch<AuthUser>('/api/auth/me')
 			.then((value) => {
 				setUser(value)
 				return value
 			})
 			.catch((error) => {
-				if (error instanceof FetchError && error.response?.status === 401) {
+				if (error instanceof FetchError && [401, 403].includes(error.response?.status ?? 0)) {
 					clearUser()
 					return null
 				}

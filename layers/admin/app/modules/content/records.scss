@@ -1,0 +1,251 @@
+.rc-root {
+	min-width: 0;
+	container-type: inline-size;
+	font-variant-numeric: tabular-nums;
+	.rc-filters,
+	.rc-footer,
+	.rc-actions,
+	.rc-item,
+	.rc-controls {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+	}
+	.rc-filters,
+	.rc-footer {
+		flex-wrap: wrap;
+		padding: 16px 20px;
+	}
+	.rc-footer {
+		border-top: 1px solid var(--adm-border);
+		padding-block: 14px;
+		font-size: 13px;
+		color: var(--adm-muted);
+	}
+	.rc-footer > span:first-child {
+		margin-right: auto;
+	}
+	.rc-filters select {
+		width: auto;
+		min-width: 145px;
+		max-width: 100%;
+	}
+	.rc-search {
+		display: flex;
+		position: relative;
+		flex: 1 1 190px;
+		min-width: 0;
+		max-width: 410px;
+		margin-right: auto;
+		align-items: center;
+		color: var(--adm-muted);
+		svg {
+			position: absolute;
+			left: 12px;
+			pointer-events: none;
+		}
+		input[type='search'] {
+			width: 100%;
+			min-width: 0;
+			padding-left: 38px;
+		}
+	}
+	.rc-grid {
+		display: grid;
+		grid-template-columns: var(--rc-columns);
+		align-items: center;
+		gap: 12px;
+		min-width: 0;
+		padding: 12px 20px;
+		border-top: 1px solid var(--adm-border);
+		overflow-wrap: anywhere;
+		line-height: 1.45;
+		font-size: 14px;
+		> * {
+			min-width: 0;
+		}
+		&:not(.rc-head):hover {
+			background: var(--adm-hover);
+		}
+		&:last-child {
+			border-radius: 0 0 10px 10px;
+		}
+	}
+	.rc-head {
+		min-height: 42px;
+		padding-block: 8px;
+		background: color-mix(in srgb, var(--adm-bg) 62%, var(--adm-panel));
+		font-size: 12.5px;
+		font-weight: 500;
+		color: var(--adm-muted);
+	}
+	.rc-item {
+		overflow: hidden;
+	}
+	.rc-item div {
+		min-width: 0;
+	}
+	.rc-item img {
+		flex: none;
+		width: 70px;
+		height: 46px;
+		object-fit: cover;
+		background: var(--adm-bg);
+		border-radius: 5px;
+	}
+	.rc-item strong {
+		font-weight: 600;
+	}
+	.rc-quiet,
+	.rc-grid small {
+		font-size: 13px;
+		color: var(--adm-muted);
+	}
+	.rc-grid small {
+		display: block;
+		margin-top: 3px;
+	}
+	.rc-actions {
+		justify-content: flex-end;
+		gap: 3px;
+	}
+	.rc-icon {
+		flex: none;
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 32px;
+		height: 32px;
+		min-height: 32px;
+		border: 0;
+		border-radius: 6px;
+		padding: 0;
+		background: transparent;
+		color: var(--adm-muted);
+		box-shadow: none;
+		&:hover:not(:disabled) {
+			background: color-mix(in srgb, var(--adm-accent) 9%, transparent);
+			color: var(--adm-accent);
+		}
+		&.rc-remove:hover {
+			background: #f0443819;
+			color: #df4949;
+		}
+		&:disabled {
+			opacity: 0.42;
+		}
+	}
+	.rc-badge {
+		display: inline-flex;
+		gap: 6px;
+		align-items: center;
+		justify-self: start;
+		padding: 4px 9px;
+		color: var(--adm-muted);
+		border-radius: 20px;
+		background: color-mix(in srgb, currentColor 9%, transparent);
+		font-size: 12px;
+		font-weight: 600;
+		white-space: nowrap;
+		&:before {
+			content: '';
+			height: 6px;
+			width: 6px;
+			border-radius: 50%;
+			background: currentColor;
+		}
+		&.positive {
+			color: #16805a;
+		}
+		&.pending {
+			color: #9e6100;
+		}
+		&.negative {
+			color: #c43142;
+		}
+	}
+	.rc-empty {
+		padding: 56px 20px;
+		text-align: center;
+		border-top: 1px solid var(--adm-border);
+		color: var(--adm-muted);
+	}
+	.rc-empty strong {
+		display: block;
+		color: var(--adm-ink);
+		font-weight: 600;
+		font-size: 16px;
+		margin: 12px 0 6px;
+	}
+	.rc-empty svg {
+		margin: auto;
+	}
+	.rc-empty button {
+		margin: 16px auto 0;
+	}
+	.rc-notice {
+		margin-bottom: 16px;
+		padding: 12px 16px;
+		background: var(--adm-panel);
+		border-radius: 6px;
+		border-left: 3px solid var(--adm-accent);
+	}
+	.rc-notice.error {
+		border-left-color: #e55050;
+	}
+	.rc-controls {
+		gap: 8px;
+		flex-wrap: wrap;
+	}
+}
+.admin[data-theme='dark'] .rc-badge {
+	&.positive {
+		color: #64d6a5;
+	}
+	&.pending {
+		color: #efc065;
+	}
+	&.negative {
+		color: #ff9797;
+	}
+}
+@container (max-width: 740px) {
+	.rc-root {
+		.rc-filters,
+		.rc-footer {
+			padding: 14px;
+			gap: 8px;
+		}
+		.rc-filters select {
+			min-width: 0;
+			flex: 1 1 110px;
+		}
+		.rc-search {
+			flex: 1 1 100%;
+			max-width: none;
+		}
+		.rc-grid {
+			grid-template-columns: 1fr auto;
+			gap: 10px;
+			padding: 14px;
+		}
+		.rc-head,
+		.rc-secondary {
+			display: none;
+		}
+		.rc-actions {
+			justify-self: end;
+		}
+		.rc-item {
+			grid-column: 1/-1;
+		}
+		.rc-controls {
+			width: 100%;
+		}
+		.rc-item img {
+			width: 52px;
+			height: 40px;
+		}
+	}
+}

@@ -1,0 +1,12 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as MortgageStories from './MortgageCalculator.stories'
+
+<Meta of={MortgageStories} />
+
+# Ипотечный калькулятор
+
+Калькулятор отбирает программы по сроку и доле первоначального взноса. Предложения идут в порядке возрастания ежемесячного аннуитетного платежа. Данные банков демонстрационные.
+
+В режиме `listOnly` отображаются условия всех программ без расчёта платежа.
+
+<Canvas of={MortgageStories.Default} />

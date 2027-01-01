@@ -9,6 +9,7 @@ interface Product {
 }
 
 interface UseApiFetchOptions<T> {
+	immediate?: boolean
 	query?: MaybeRefOrGetter<Record<string, unknown>>
 	watch?: WatchSource[]
 	default?: () => T
@@ -88,11 +89,14 @@ export function useApiFetch<T>(
 		watch(options.watch, execute)
 	}
 
-	void execute()
+	if (options.immediate !== false) void execute()
 
 	return {
 		data,
 		status,
 		execute,
+		clear: () => {
+			status.value = 'idle'
+		},
 	}
 }

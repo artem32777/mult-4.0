@@ -1,6 +1,4 @@
-<script setup lang="ts">
-
-</script>
+<script setup lang="ts"></script>
 
 <template>
 	<div class="auth-layout">
@@ -15,6 +13,7 @@
 	justify-content: center;
 	width: 100%;
 	min-height: 100vh;
-	padding: 24px;
+	padding: 20px;
+	background: #192233;
 }
 </style>

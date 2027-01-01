@@ -13,9 +13,7 @@ const srcSet: PictureSrcSetItem[] = [
 		src="/images/hero-desktop.jpg"
 		alt="Главный баннер"
 		:src-set="srcSet"
-		:image-options="{
-			loading: 'eager',
-			fetchPriority: 'high',
-		}"
+		loading="eager"
+		fetch-priority="high"
 	/>
 </template>

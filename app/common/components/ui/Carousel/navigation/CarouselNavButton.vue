@@ -7,10 +7,10 @@ defineProps<{ isNext?: boolean }>()
 <template>
 	<button
 		class="carousel-nav-button"
-		:class="isNext ? '.carousel-nav-next' : '.carousel-nav-prev'"
+		:class="isNext ? 'carousel-nav-next' : 'carousel-nav-prev'"
 		:aria-label="`${isNext ? 'Следующий' : 'Предыдущий'} слайд`"
 	>
-		<Icon :name="iconNames.plus" />
+		<Icon :name="isNext ? iconNames['chevron-right'] : iconNames['chevron-left']" />
 	</button>
 </template>
 

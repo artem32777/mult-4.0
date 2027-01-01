@@ -1,0 +1,30 @@
+CREATE TABLE "estate_feed_settings" (
+	"id" integer PRIMARY KEY NOT NULL,
+	"title" text NOT NULL,
+	"active" boolean DEFAULT true NOT NULL,
+	"external_id" text DEFAULT '' NOT NULL,
+	"version" integer DEFAULT 1 NOT NULL,
+	"building_id" integer NOT NULL,
+	"city" text NOT NULL,
+	"address" text NOT NULL,
+	"latitude" double precision NOT NULL,
+	"longitude" double precision NOT NULL,
+	"developer" text NOT NULL,
+	"sales_phone" text NOT NULL,
+	"site_url" text NOT NULL,
+	"storeys" integer NOT NULL,
+	"ready_quarter" integer NOT NULL,
+	"ready_year" integer NOT NULL,
+	"complete" boolean NOT NULL,
+	"cian_project" text NOT NULL,
+	"cian_house" text NOT NULL,
+	"cian_developer" text NOT NULL,
+	"yandex_project" text NOT NULL,
+	"yandex_house" text NOT NULL,
+	"domclick_project" text NOT NULL,
+	"domclick_house" text NOT NULL,
+	"domclick_developer" text NOT NULL,
+	CONSTRAINT "estate_feed_settings_building_id_unique" UNIQUE("building_id")
+);
+--> statement-breakpoint
+ALTER TABLE "estate_feed_settings" ADD CONSTRAINT "estate_feed_settings_building_id_buildings_id_fk" FOREIGN KEY ("building_id") REFERENCES "public"."buildings"("id") ON DELETE no action ON UPDATE no action;

@@ -1,6 +1,6 @@
 import type { Swiper } from 'swiper/vue'
 
-export interface CarouselProps<T extends Record<string, any> = Record<string, any>> {
+export interface CarouselProps<T = unknown> {
 	/** Массив слайдов. */
 	slides: T[]
 	/** Пропсы свайпера */

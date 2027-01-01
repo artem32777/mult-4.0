@@ -1,13 +1,9 @@
 <script setup lang="ts">
+import { definePageMeta } from '#imports'
 
+definePageMeta({ alias: ['/favorites'] })
 </script>
 
 <template>
-	<div>
-		1
-	</div>
+	<NuxtLayout />
 </template>
-
-<style scoped lang="scss">
-
-</style>

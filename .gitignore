@@ -1,6 +1,7 @@
 # Nuxt dev/build outputs
 .output
 .data
+*.dump
 .nuxt
 .nitro
 .cache

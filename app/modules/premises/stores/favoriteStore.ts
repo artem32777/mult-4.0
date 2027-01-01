@@ -1,9 +1,13 @@
 import { defineStore } from 'pinia'
-import { ref } from 'vue'
-import { useNuxtApp } from '#imports'
+import { ref, watch } from 'vue'
+import { useCookie, useNuxtApp } from '#imports'
 
 export const useFavoriteStore = defineStore('favorite', () => {
-	const favoriteSet = ref(new Set<string>())
+	const saved = useCookie<string[]>('favorites', { maxAge: 31536000 })
+	const favoriteSet = ref(new Set<string>(Array.isArray(saved.value) ? saved.value : []))
+	watch(favoriteSet, ids => {
+		saved.value = [...ids]
+	}, { deep: true })
 
 	const { $toast } = useNuxtApp()
 

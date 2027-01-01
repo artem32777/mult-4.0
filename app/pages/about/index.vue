@@ -1,8 +1,3 @@
-<script setup lang="ts">
-</script>
-
 <template>
-	<div>
-		about
-	</div>
+	<NuxtLayout />
 </template>

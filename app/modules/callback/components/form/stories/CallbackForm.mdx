@@ -1,0 +1,10 @@
+import { Canvas, Meta } from '@storybook/addon-docs/blocks'
+import * as CallbackStories from './CallbackForm.stories'
+
+<Meta of={CallbackStories} />
+
+# Заказать звонок
+
+Форма в шапке сайта и карточке квартиры проверяет имя и российский номер телефона. В Storybook отправка имитируется локально.
+
+<Canvas of={CallbackStories.Default} />

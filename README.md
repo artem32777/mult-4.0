@@ -17,7 +17,7 @@ npx playwright install chromium
 
 | Команда | Что делает |
 | --- | --- |
-| `npm run dev` | Запускает dev-сервер на `192.168.1.125` с hot reload и открывает приложение в браузере. |
+| `npm run dev` | Запускает PostgreSQL в Docker, ждёт готовности базы и запускает Nuxt на http://127.0.0.1:3157. [Первая настройка и вход в админку](ADMIN.md). |
 | `npm run build` | Собирает production-версию в `.output`. |
 | `npm run preview` | Локально запускает готовую production-сборку для проверки. |
 | `npm run generate` | Генерирует статическую версию приложения. |

@@ -1,13 +1,9 @@
 <script setup lang="ts">
+import { definePageMeta } from '#imports'
 
+definePageMeta({ alias: ['/parametric', '/kvartiry', '/parametric-search'] })
 </script>
 
 <template>
-	<div>
-		page
-	</div>
+	<NuxtLayout />
 </template>
-
-<style scoped lang="scss">
-
-</style>

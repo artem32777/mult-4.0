@@ -21,7 +21,7 @@ export default defineNuxtRouteMiddleware(async (to) => {
 
 	const authStore = useAuthStore()
 
-	await authStore.fetchUser()
+	await authStore.fetchUser(true)
 
 	if (isProtected && !authStore.isAuthenticated) {
 		return navigateTo({
@@ -31,6 +31,6 @@ export default defineNuxtRouteMiddleware(async (to) => {
 	}
 
 	if (isGuest && authStore.isAuthenticated) {
-		return navigateTo('/')
+		return navigateTo('/admin')
 	}
 })
